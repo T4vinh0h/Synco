@@ -1,3 +1,6 @@
+import { Messenger } from './components/Messenger';
+import { LocalStorageService } from './services/LocalStorageService';
+
 export class App {
   private root: HTMLElement;
 
@@ -5,23 +8,25 @@ export class App {
     this.root = document.getElementById('app') as HTMLElement;
   }
 
-  mount(): void {
-    this.render();
+  async mount(): Promise<void> {
+    // Load CSS
+    await this.loadStyles();
+
+    // Initialize LocalStorageService
+    const storage = new LocalStorageService();
+
+    // Initialize Messenger
+    new Messenger(this.root, storage);
   }
 
-  private render(): void {
-    this.root.innerHTML = `
-      <div class="app-container">
-        <header class="app-header">
-          <h1>Synco</h1>
-          <p>Colaboração Síncrona</p>
-        </header>
-        <main class="app-main">
-          <div class="placeholder">
-            <p>Inicializando Synco...</p>
-          </div>
-        </main>
-      </div>
-    `;
+  private async loadStyles(): Promise<void> {
+    return new Promise((resolve, reject) => {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = '/src/components/Messenger/Messenger.css';
+      link.onload = () => resolve();
+      link.onerror = reject;
+      document.head.appendChild(link);
+    });
   }
 }
