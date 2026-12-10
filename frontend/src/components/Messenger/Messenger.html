@@ -1,0 +1,159 @@
+<svg class="sprite" aria-hidden="true">
+	<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+	<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+	<symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h2.8l1.6 4.2-2.1 1.4a10.5 10.5 0 0 0 6.1 6.1l1.4-2.1 4.2 1.6v2.8a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+	<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="m15.5 10.5 5.5-3v9l-5.5-3"/></symbol>
+	<symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+	<symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.2a4.5 4.5 0 0 0 7 0M9 9.6h.01M15 9.6h.01"/></symbol>
+	<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+	<symbol id="i-checks" viewBox="0 0 24 24"><path d="m2.5 12.5 4.2 4.2L15 8.5M11.6 16.3l.4.4 9.5-9.5"/></symbol>
+	<symbol id="i-chats" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/></symbol>
+	<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+	<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+	<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+	<symbol id="i-call-in" viewBox="0 0 24 24"><path d="M17 7 7 17M7 10v7h7"/></symbol>
+	<symbol id="i-call-out" viewBox="0 0 24 24"><path d="M7 17 17 7M10 7h7v7"/></symbol>
+	<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+	<symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+	<symbol id="i-mute" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 9.4-4.9M18 11v5l1.5 2H6.5M10 20.5a2 2 0 0 0 4 0M4 4l16 16"/></symbol>
+	<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+	<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+	<symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3.5 3.5h-11L10 10zM12 13.5V20"/></symbol>
+</svg>
+
+<div class="messenger-container">
+	<div class="messenger-main" id="app">
+		<section class="chat" data-el="chat" aria-label="Conversation">
+			<header class="chat-head">
+				<button class="icon-btn" type="button" data-action="open-drawer" data-el="menuButton" aria-label="Open chats">
+					<svg class="i"><use href="#i-menu"/></svg>
+					<span class="count" data-el="menuCount" hidden></span>
+				</button>
+				<div class="chat-head-who" data-el="chatHeader"></div>
+				<button class="icon-btn" type="button" data-action="call" data-video="false" aria-label="Voice call"><svg class="i"><use href="#i-phone"/></svg></button>
+				<button class="icon-btn" type="button" data-action="call" data-video="true" aria-label="Video call"><svg class="i"><use href="#i-video"/></svg></button>
+			</header>
+
+			<div class="messages" data-el="messages" role="log" aria-live="polite"></div>
+
+			<form class="composer" data-el="composer" autocomplete="off">
+				<div class="field">
+					<input data-el="input" type="text" placeholder="Write a message" aria-label="Message" maxlength="500">
+					<button class="icon-btn small" type="button" data-action="emoji" aria-label="Add emoji"><svg class="i"><use href="#i-smile"/></svg></button>
+				</div>
+				<button class="send" type="submit" data-el="send" aria-label="Send" disabled><svg class="i"><use href="#i-send"/></svg></button>
+			</form>
+
+			<button class="toast" type="button" data-el="toast" data-action="open-toast" tabindex="-1"></button>
+		</section>
+
+		<svg class="drawer-shape" aria-hidden="true"><path data-el="drawerPath"/></svg>
+
+		<nav class="drawer" data-el="drawer" aria-label="Chats">
+			<header class="drawer-head">
+				<span class="avatar" style="--av:#DCE3EE;--size:40px" aria-hidden="true">AR<span class="presence" data-el="myPresence"></span></span>
+				<div>
+					<p class="me-name">Alex Rivera</p>
+					<p class="me-status" data-el="myStatus">Online</p>
+				</div>
+				<button class="icon-btn drawer-icon-btn" type="button" data-action="theme" data-el="themeButton" aria-label="Switch to dark theme">
+					<svg class="i"><use href="#i-moon"/></svg>
+				</button>
+			</header>
+
+			<h2 class="drawer-title" data-el="drawerTitle">Chats</h2>
+			<button class="new-chat-btn" type="button" data-action="create-chat" aria-label="Create new chat">
+				<svg class="i"><use href="#i-chats"/></svg>
+				New Chat
+			</button>
+
+			<div class="panel" id="panel-chats" role="tabpanel" aria-labelledby="tab-chats" data-panel="chats">
+				<label class="search">
+					<svg class="i"><use href="#i-search"/></svg>
+					<input data-el="search" type="search" placeholder="Search" aria-label="Search chats">
+				</label>
+				<div class="filters" role="group" aria-label="Filter chats">
+					<button class="filter" type="button" data-action="filter" data-filter="all" aria-pressed="true">All</button>
+					<button class="filter" type="button" data-action="filter" data-filter="unread" aria-pressed="false">Unread</button>
+					<button class="filter" type="button" data-action="filter" data-filter="groups" aria-pressed="false">Groups</button>
+				</div>
+				<ul class="list" data-el="chatList"></ul>
+				<p class="empty" data-el="chatEmpty" hidden></p>
+			</div>
+
+			<div class="panel" id="panel-calls" role="tabpanel" aria-labelledby="tab-calls" data-panel="calls" hidden>
+				<ul class="list" data-el="callList"></ul>
+			</div>
+
+			<div class="panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" data-panel="settings" hidden>
+				<div class="settings">
+					<div class="setting">
+						<div>
+							<p class="setting-name" id="set-theme">Dark theme</p>
+							<p class="setting-desc">Use dark colors for chats and the app</p>
+						</div>
+						<button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="set-theme" data-action="theme" data-el="themeSwitch"></button>
+					</div>
+					<div class="setting">
+						<div>
+							<p class="setting-name" id="set-receipts">Read receipts</p>
+							<p class="setting-desc">Let people see when you've read their messages</p>
+						</div>
+						<button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="set-receipts" data-action="setting" data-setting="receipts"></button>
+					</div>
+					<div class="setting">
+						<div>
+							<p class="setting-name" id="set-previews">Message previews</p>
+							<p class="setting-desc">Show message text in the chat list and notifications</p>
+						</div>
+						<button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="set-previews" data-action="setting" data-setting="previews"></button>
+					</div>
+					<div class="setting">
+						<div>
+							<p class="setting-name" id="set-online">Show when I'm online</p>
+							<p class="setting-desc">Turn off to appear offline to everyone</p>
+						</div>
+						<button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="set-online" data-action="setting" data-setting="online"></button>
+					</div>
+					<div class="setting stacked">
+						<p class="setting-name" id="set-wallpaper">Chat background</p>
+						<div class="wallpaper-preview" aria-hidden="true">
+							<span class="preview-bubble in">Still on for Saturday?</span>
+							<span class="preview-bubble out">Yes, see you at 8</span>
+						</div>
+						<div class="swatches" role="radiogroup" aria-labelledby="set-wallpaper">
+							<button class="swatch" type="button" role="radio" aria-checked="true" data-action="wallpaper" data-wallpaper="default" aria-label="Default"></button>
+							<button class="swatch" type="button" role="radio" aria-checked="false" data-action="wallpaper" data-wallpaper="blue" aria-label="Blue"></button>
+							<button class="swatch" type="button" role="radio" aria-checked="false" data-action="wallpaper" data-wallpaper="sage" aria-label="Sage"></button>
+							<button class="swatch" type="button" role="radio" aria-checked="false" data-action="wallpaper" data-wallpaper="lavender" aria-label="Lavender"></button>
+							<button class="swatch" type="button" role="radio" aria-checked="false" data-action="wallpaper" data-wallpaper="sand" aria-label="Sand"></button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="tabs" role="tablist" aria-label="Sections">
+				<button class="tab" id="tab-chats" type="button" role="tab" aria-selected="true" aria-controls="panel-chats" data-action="tab" data-tab="chats">
+					<svg class="i"><use href="#i-chats"/></svg>Chats<span class="badge" data-el="chatsBadge" hidden></span>
+				</button>
+				<button class="tab" id="tab-calls" type="button" role="tab" aria-selected="false" aria-controls="panel-calls" data-action="tab" data-tab="calls">
+					<svg class="i"><use href="#i-phone"/></svg>Calls<span class="badge" data-el="callsBadge" hidden></span>
+				</button>
+				<button class="tab" id="tab-settings" type="button" role="tab" aria-selected="false" aria-controls="panel-settings" data-action="tab" data-tab="settings">
+					<svg class="i"><use href="#i-sliders"/></svg>Settings
+				</button>
+			</div>
+		</nav>
+
+		<div class="drawer-handle" data-el="drawerHandle" aria-hidden="true"></div>
+
+		<div class="call" data-el="call" role="dialog" aria-modal="true" aria-label="Call" hidden>
+			<div class="call-who" data-el="callWho"></div>
+			<div class="call-actions">
+				<button class="call-btn" type="button" data-action="call-toggle" aria-pressed="false" aria-label="Mute"><svg class="i"><use href="#i-mic"/></svg></button>
+				<button class="call-btn end" type="button" data-action="end-call" aria-label="End call"><svg class="i"><use href="#i-phone"/></svg></button>
+				<button class="call-btn" type="button" data-action="call-toggle" aria-pressed="false" aria-label="Speaker"><svg class="i"><use href="#i-speaker"/></svg></button>
+			</div>
+		</div>
+	</div>
+</div>
