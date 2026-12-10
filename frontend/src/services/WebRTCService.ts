@@ -1,5 +1,3 @@
-import { Peer, WebRTCSignal } from '../types';
-
 export class WebRTCService {
   private peerConnections: Map<string, RTCPeerConnection> = new Map();
   private localStream: MediaStream | null = null;

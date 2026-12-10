@@ -1,3 +1,4 @@
+// @ts-ignore - Supabase is optional
 import { createClient, SupabaseClient, RealtimeChannel } from '@supabase/supabase-js';
 import { WebRTCSignal, ChatMessage } from '../types';
 
@@ -58,17 +59,17 @@ export class SupabaseService {
     this.channel = this.client.channel(`room:${roomId}`);
 
     this.channel
-      .on('broadcast', { event: 'webrtc-signal' }, (payload) => {
+      .on('broadcast', { event: 'webrtc-signal' }, (payload: any) => {
         callbacks.onSignal?.(payload.payload as WebRTCSignal);
       })
-      .on('broadcast', { event: 'chat-message' }, (payload) => {
+      .on('broadcast', { event: 'chat-message' }, (payload: any) => {
         callbacks.onChat?.(payload.payload as ChatMessage);
       })
       .on('presence', { event: 'sync' }, () => {
         const state = this.channel?.presenceState();
         callbacks.onPresence?.(state);
       })
-      .subscribe((status) => {
+      .subscribe((status: any) => {
         if (status === 'SUBSCRIBED') {
           console.log('Subscribed to room:', roomId);
         }
