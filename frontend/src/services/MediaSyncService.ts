@@ -1,4 +1,4 @@
-import { MediaItem, MediaPlayerState } from '../types';
+import { MediaPlayerState } from '../types';
 
 declare global {
   interface Window {
@@ -13,6 +13,14 @@ export class MediaSyncService {
   private readyCallbacks: Array<() => void> = [];
   private syncInterval: number | null = null;
   private clockDriftCorrection: number = 0;
+  private state: MediaPlayerState = {
+    currentItem: null,
+    queue: [],
+    isPlaying: false,
+    currentTime: 0,
+    playbackRate: 1,
+    volume: 1,
+  };
 
   loadYouTubeAPI(): Promise<void> {
     return new Promise((resolve) => {
@@ -177,7 +185,7 @@ export class MediaSyncService {
       }
     }
 
-    if (this.getPlaybackRate() !== targetState.playbackRate) {
+    if (this.state.playbackRate !== targetState.playbackRate) {
       this.setPlaybackRate(targetState.playbackRate);
     }
   }

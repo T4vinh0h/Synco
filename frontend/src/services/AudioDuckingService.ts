@@ -2,7 +2,6 @@ export class AudioDuckingService {
   private audioContext: AudioContext | null = null;
   private analyser: AnalyserNode | null = null;
   private gainNode: GainNode | null = null;
-  private mediaStream: MediaStream | null = null;
   private voiceThreshold: number = -30;
   private duckingAmount: number = 0.5;
   private isMonitoring: boolean = false;
@@ -18,8 +17,6 @@ export class AudioDuckingService {
 
     const source = this.audioContext.createMediaStreamSource(stream);
     source.connect(this.analyser);
-
-    this.mediaStream = stream;
   }
 
   setVoiceThreshold(db: number): void {
@@ -73,15 +70,15 @@ export class AudioDuckingService {
     const db = this.linearToDecibels(average / 255);
 
     if (db > this.voiceThreshold) {
-      this.gainNode.gain.setTargetAtTime(
+      this.gainNode?.gain.setTargetAtTime(
         this.duckingAmount,
-        this.audioContext.currentTime,
+        this.audioContext?.currentTime || 0,
         0.1
       );
     } else {
-      this.gainNode.gain.setTargetAtTime(
+      this.gainNode?.gain.setTargetAtTime(
         1,
-        this.audioContext.currentTime,
+        this.audioContext?.currentTime || 0,
         0.3
       );
     }
@@ -111,6 +108,5 @@ export class AudioDuckingService {
 
     this.analyser = null;
     this.gainNode = null;
-    this.mediaStream = null;
   }
 }
